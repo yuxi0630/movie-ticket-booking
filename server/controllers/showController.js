@@ -2,6 +2,7 @@ import axios from "axios";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import Movie from "../models/Movie.js";
 import Show from "../models/Show.js";
+import { inngest } from "../inngest/index.js";
 
 const proxyUrl = process.env.HTTPS_PROXY || process.env.HTTP_PROXY || "http://127.0.0.1:7897";
 const agent = new HttpsProxyAgent(proxyUrl);
@@ -78,6 +79,12 @@ export const addShow = async (req, res) => {
     if (showsToCreate.length > 0) {
       await Show.insertMany(showsToCreate);
     }
+    await inngest.send({
+      name: "app/show.added",
+      data: {
+        movieTitle: movie.title,
+      }
+    })
     res.json({ success: true, message: "Shows added successfully" })
 
   } catch (error) {
