@@ -11,7 +11,7 @@ const syncUserCreation = inngest.createFunction(
     const { id, first_Name, last_Name, email_addresses, image_url } = event.data;
     const userData = {
       _id: id,
-      name: `${first_Name}+" "+${last_Name}`,
+      name: first_Name + " " + last_Name,
       email: email_addresses[0].email_address,
       image: image_url
     }
@@ -35,7 +35,7 @@ const updateUserUpdate = inngest.createFunction(
     const { id, first_Name, last_Name, email_addresses, image_url } = event.data;
     const userData = {
       _id: id,
-      name: `${first_Name}+" "+${last_Name}`,
+      name: first_Name + " " + last_Name,
       email: email_addresses[0].email_address,
       image: image_url
     }
