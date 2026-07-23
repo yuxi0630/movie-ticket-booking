@@ -102,12 +102,12 @@ const sendBookingConfirmationEmail = inngest.createFunction(
 
 //send reminders
 const sendShowReminders = inngest.createFunction(
-  { 
+  {
     id: 'send-show-reminders',
-    triggers: { 
+    triggers: {
       cron: "0 */8 * * *",
-      event: "app/show.booked" 
-    } 
+      event: "app/show.booked"
+    }
   },
   async ({ step }) => {
     const now = new Date();
@@ -120,15 +120,15 @@ const sendShowReminders = inngest.createFunction(
       const tasks = [];
       for (const show of shows) {
         if (!show.movie || !show.occupiedSeats) continue;
-        const userId = [...new Set(Object.keys(show.occupiedSeats))];
-        if (userId.length === 0) continue;
+        const userIds = [...new Set(Object.keys(show.occupiedSeats))];
+        if (userIds.length === 0) continue;
         const users = await User.find({ _id: { $in: userIds } }).select('name email');
         for (const user of users) {
           tasks.push({
             userEmail: user.email,
             userName: user.name,
             movieTitle: show.movie.title,
-            showTime: show.showTime,
+            showTime: show.showDateTime,
           })
         }
       }
