@@ -102,9 +102,13 @@ const sendBookingConfirmationEmail = inngest.createFunction(
 
 //send reminders
 const sendShowReminders = inngest.createFunction(
-  { id: 'send-show-reminders' },
-  { cron: "0 */8 * * *" },
-  { triggers: { event: "app/show.booked" } },
+  { 
+    id: 'send-show-reminders',
+    triggers: { 
+      cron: "0 */8 * * *",
+      event: "app/show.booked" 
+    } 
+  },
   async ({ step }) => {
     const now = new Date();
     const in8Hours = new Date(now.getTime() + 8 * 60 * 60 * 1000);
@@ -167,8 +171,7 @@ const sendShowReminders = inngest.createFunction(
 )
 
 const sendNewShowNotification = inngest.createFunction(
-  { id: 'send-new-show-notification' },
-  { triggers: { event: "app/show.added" } },
+  { id: 'send-new-show-notification', triggers: { event: "app/show.added" } },
   async ({ event }) => {
     const { movieTitle } = event.data;
     const users = await User.find({});
